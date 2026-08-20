@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hud-container">
+        <div class="hud-circle circle-1"></div>
+        <div class="hud-circle circle-2"></div>
+        <div class="hud-circle circle-3"></div>
+
+        <div class="hud-data data-left">
+            SYS: ONLINE<br>
+            PWR: 100%<br>
+            NET: SECURE
+        </div>
+
+        <div class="hud-data data-right">
+            AI: ACTIVE<br>
+            MEM: 45TB<br>
+            SYNC: OK
+        </div>
+
+        <div class="hud-data data-bottom-left">
+            LAT: 12ms<br>
+            UPLINK: STABLE<br>
+            NODE: ALPHA
+        </div>
+
+        <div class="hud-data data-bottom-right">
+            CORE: 42°C<br>
+            THREAT: 0%<br>
+            DEFENSE: STANDBY
+        </div>
+
+        <div class="chat-container">
+            <div id="chat-output" class="chat-output"></div>
+            <div class="chat-input-wrapper">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Enter command..." autocomplete="off">
+                <button id="send-btn" class="send-btn">SEND</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
