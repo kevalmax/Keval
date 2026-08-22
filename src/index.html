@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="hud-wrapper">
+        <div id="hud-graphics">
+            <div class="hud-ring outer-ring"></div>
+            <div class="hud-ring middle-ring"></div>
+            <div class="hud-ring inner-ring"></div>
+            <div class="hud-ring core"></div>
+        </div>
+
+        <div id="ui-container">
+            <header>
+                <h1>J.A.R.V.I.S.</h1>
+                <div class="status">SYSTEM ONLINE</div>
+            </header>
+
+            <main>
+                <div id="chat-log">
+                    <!-- Chat messages will be appended here -->
+                    <div class="message jarvis-message">
+                        <span class="sender">J.A.R.V.I.S:</span> At your service, Sir. How may I assist you today?
+                    </div>
+                </div>
+            </main>
+
+            <footer>
+                <div id="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Enter command..." autocomplete="off">
+                    <button id="send-btn">SEND</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
