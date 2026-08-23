@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J.A.R.V.I.S. Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hud-container">
+        <!-- Center Arc Reactor / Core -->
+        <div class="core-container">
+            <div class="ring ring-outer"></div>
+            <div class="ring ring-middle"></div>
+            <div class="ring ring-inner"></div>
+            <div class="core-glow"></div>
+            <div class="core-text" id="status-text">SYSTEM ONLINE</div>
+        </div>
+
+        <!-- Top Left Data Panel -->
+        <div class="panel panel-top-left">
+            <div class="panel-header">DIAGNOSTICS</div>
+            <div class="panel-content">
+                <div class="data-row">CPU <span class="data-value glow-text">98%</span></div>
+                <div class="data-row">MEM <span class="data-value glow-text">16 TB</span></div>
+                <div class="data-row">NET <span class="data-value glow-text">SECURE</span></div>
+            </div>
+            <div class="graph">
+                <div class="bar" style="height: 80%"></div>
+                <div class="bar" style="height: 60%"></div>
+                <div class="bar" style="height: 90%"></div>
+                <div class="bar" style="height: 40%"></div>
+                <div class="bar" style="height: 75%"></div>
+            </div>
+        </div>
+
+        <!-- Top Right Data Panel -->
+        <div class="panel panel-top-right">
+            <div class="panel-header">TARGETING</div>
+            <div class="crosshair-container">
+                <div class="crosshair"></div>
+            </div>
+            <div class="coord-display">
+                X: <span class="glow-text">34.0522</span><br>
+                Y: <span class="glow-text">-118.2437</span>
+            </div>
+        </div>
+
+        <!-- Chat / Interaction Panel (Bottom) -->
+        <div class="panel panel-bottom">
+            <div class="chat-container" id="chat-container">
+                <!-- Chat messages will go here -->
+                <div class="message system-message">J.A.R.V.I.S. initialized. How may I assist you?</div>
+            </div>
+            <div class="input-container">
+                <input type="text" id="user-input" placeholder="Enter command..." autocomplete="off">
+                <button id="send-button">EXECUTE</button>
+            </div>
+        </div>
+
+        <!-- Ambient overlay for cinematic feel -->
+        <div class="scanline-overlay"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
