@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+    --hud-color: #00e5ff;
+    --hud-color-dim: rgba(0, 229, 255, 0.3);
+    --hud-bg: #030a12;
+    --alert-color: #ff3d00;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--hud-bg);
+    color: var(--hud-color);
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    /* Edge to edge setup */
+    margin: 0;
+    padding: 0;
+}
+
+.hud-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Central Arc / Core */
+.core-container {
+    position: absolute;
+    width: 40vmax;
+    height: 40vmax;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 0.2vmax solid var(--hud-color-dim);
+    box-shadow: 0 0 1vmax var(--hud-color-dim), inset 0 0 1vmax var(--hud-color-dim);
+    animation: rotate infinite linear;
+}
+
+.ring-outer {
+    width: 38vmax;
+    height: 38vmax;
+    border-top-color: var(--hud-color);
+    border-bottom-color: var(--hud-color);
+    animation-duration: 20s;
+}
+
+.ring-middle {
+    width: 28vmax;
+    height: 28vmax;
+    border: 0.4vmax dashed var(--hud-color);
+    animation-duration: 15s;
+    animation-direction: reverse;
+}
+
+.ring-inner {
+    width: 18vmax;
+    height: 18vmax;
+    border: 0.1vmax solid var(--hud-color);
+    border-left-color: transparent;
+    border-right-color: transparent;
+    animation-duration: 10s;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.core-glow {
+    position: absolute;
+    width: 10vmax;
+    height: 10vmax;
+    background: radial-gradient(circle, var(--hud-color) 0%, transparent 70%);
+    opacity: 0.5;
+    animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.8); opacity: 0.3; }
+    100% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.core-text {
+    position: absolute;
+    font-size: 1.5vmax;
+    text-shadow: 0 0 0.5vmax var(--hud-color);
+    letter-spacing: 0.2vmax;
+    z-index: 15;
+}
+
+/* Panels */
+.panel {
+    position: absolute;
+    border: 0.1vmax solid var(--hud-color-dim);
+    background: rgba(0, 229, 255, 0.05);
+    padding: 1vmax;
+    backdrop-filter: blur(4px);
+    z-index: 20;
+    box-shadow: inset 0 0 1vmax var(--hud-color-dim);
+}
+
+.panel-header {
+    font-size: 1.2vmax;
+    border-bottom: 0.1vmax solid var(--hud-color);
+    margin-bottom: 1vmax;
+    padding-bottom: 0.5vmax;
+    letter-spacing: 0.1vmax;
+    text-shadow: 0 0 0.5vmax var(--hud-color);
+}
+
+.panel-top-left {
+    top: 5vmax;
+    left: 5vmax;
+    width: 25vmax;
+    transform: rotateY(15deg);
+    transform-style: preserve-3d;
+}
+
+.panel-top-right {
+    top: 5vmax;
+    right: 5vmax;
+    width: 20vmax;
+    transform: rotateY(-15deg);
+    transform-style: preserve-3d;
+}
+
+.data-row {
+    font-size: 1vmax;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5vmax;
+}
+
+.glow-text {
+    text-shadow: 0 0 0.5vmax var(--hud-color);
+}
+
+.graph {
+    display: flex;
+    align-items: flex-end;
+    height: 5vmax;
+    gap: 0.5vmax;
+    margin-top: 1vmax;
+}
+
+.bar {
+    flex: 1;
+    background-color: var(--hud-color);
+    opacity: 0.7;
+    box-shadow: 0 0 0.5vmax var(--hud-color);
+    animation: bar-fluctuate 2s infinite alternate ease-in-out;
+}
+
+.bar:nth-child(2) { animation-delay: 0.2s; }
+.bar:nth-child(3) { animation-delay: 0.4s; }
+.bar:nth-child(4) { animation-delay: 0.6s; }
+.bar:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes bar-fluctuate {
+    0% { transform: scaleY(0.8); transform-origin: bottom; }
+    100% { transform: scaleY(1.2); transform-origin: bottom; }
+}
+
+.crosshair-container {
+    width: 10vmax;
+    height: 10vmax;
+    margin: 0 auto;
+    position: relative;
+    border: 0.1vmax solid var(--hud-color-dim);
+    border-radius: 50%;
+}
+
+.crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+}
+
+.crosshair::before, .crosshair::after {
+    content: '';
+    position: absolute;
+    background-color: var(--hud-color);
+}
+
+.crosshair::before {
+    top: 0; left: 50%; width: 0.1vmax; height: 100%; transform: translateX(-50%);
+}
+.crosshair::after {
+    top: 50%; left: 0; width: 100%; height: 0.1vmax; transform: translateY(-50%);
+}
+
+.coord-display {
+    margin-top: 1vmax;
+    font-size: 1vmax;
+    text-align: center;
+}
+
+/* Chat Panel */
+.panel-bottom {
+    bottom: 2vmax;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60vmax;
+    height: 25vmax;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-container {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1vmax;
+    padding-right: 1vmax;
+    display: flex;
+    flex-direction: column;
+    gap: 1vmax;
+}
+
+.chat-container::-webkit-scrollbar {
+    width: 0.5vmax;
+}
+
+.chat-container::-webkit-scrollbar-track {
+    background: rgba(0, 229, 255, 0.1);
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+    background: var(--hud-color);
+}
+
+.message {
+    font-size: 1.2vmax;
+    line-height: 1.4;
+    padding: 0.5vmax 1vmax;
+    border-left: 0.2vmax solid var(--hud-color);
+    background: rgba(0, 229, 255, 0.1);
+    word-wrap: break-word;
+}
+
+.user-message {
+    border-left: none;
+    border-right: 0.2vmax solid var(--alert-color);
+    color: var(--alert-color);
+    background: rgba(255, 61, 0, 0.1);
+    align-self: flex-end;
+    text-align: right;
+    text-shadow: 0 0 0.5vmax var(--alert-color);
+}
+
+.system-message {
+    text-shadow: 0 0 0.5vmax var(--hud-color);
+}
+
+.input-container {
+    display: flex;
+    gap: 1vmax;
+}
+
+input[type="text"] {
+    flex: 1;
+    background: transparent;
+    border: 0.1vmax solid var(--hud-color);
+    color: var(--hud-color);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.2vmax;
+    padding: 0.5vmax 1vmax;
+    outline: none;
+    box-shadow: inset 0 0 0.5vmax var(--hud-color-dim);
+}
+
+input[type="text"]:focus {
+    box-shadow: inset 0 0 1vmax var(--hud-color-dim), 0 0 1vmax var(--hud-color-dim);
+}
+
+button {
+    background: rgba(0, 229, 255, 0.2);
+    border: 0.1vmax solid var(--hud-color);
+    color: var(--hud-color);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.2vmax;
+    padding: 0.5vmax 2vmax;
+    cursor: pointer;
+    text-shadow: 0 0 0.5vmax var(--hud-color);
+    transition: all 0.3s;
+}
+
+button:hover {
+    background: var(--hud-color);
+    color: var(--hud-bg);
+    box-shadow: 0 0 1vmax var(--hud-color);
+}
+
+/* Scanline Overlay */
+.scanline-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.1) 50%,
+        rgba(0,0,0,0.1)
+    );
+    background-size: 100% 0.5vmax;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.3;
+}
