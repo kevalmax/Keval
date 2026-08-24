@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J.A.R.V.I.S. Interface</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hud-container">
+        <!-- Overlay graphic elements -->
+        <div class="overlay">
+            <div class="reticle top-left"></div>
+            <div class="reticle top-right"></div>
+            <div class="reticle bottom-left"></div>
+            <div class="reticle bottom-right"></div>
+            <div class="grid"></div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <div class="system-status">SYS.OP: ONLINE | CORE: NOMINAL | T-MINUS: <span id="clock"></span></div>
+                <div class="title">J.A.R.V.I.S. V.1.0</div>
+            </div>
+
+            <div class="center-display">
+                <div class="arc-reactor-ring">
+                    <div class="inner-ring"></div>
+                    <div class="core"></div>
+                </div>
+
+                <div class="chat-container">
+                    <div id="chat-output" class="chat-output">
+                        <div class="message system">Initiating secure connection...</div>
+                        <div class="message system">Connection established. How may I assist you?</div>
+                    </div>
+
+                    <form id="chat-form" class="input-area">
+                        <span class="prompt-arrow">></span>
+                        <input type="text" id="user-input" placeholder="Enter command..." autocomplete="off" autofocus>
+                        <button type="submit" id="send-btn">EXECUTE</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div class="data-stream" id="data-stream"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
