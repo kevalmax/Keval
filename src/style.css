@@ -1,0 +1,241 @@
+:root {
+    --hud-cyan: rgba(0, 255, 255, 0.8);
+    --hud-cyan-bright: rgba(0, 255, 255, 1);
+    --hud-cyan-dim: rgba(0, 255, 255, 0.3);
+    --hud-bg: #000a12;
+    --hud-font: 'Courier New', Courier, monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--hud-bg);
+    color: var(--hud-cyan);
+    font-family: var(--hud-font);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#hud-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    /* Edge to edge scaling using vmax/vmin */
+    /* This creates a pseudo 3d space for the HUD elements */
+    perspective: 1000px;
+    background: radial-gradient(circle at center, rgba(0,20,40,0.5) 0%, var(--hud-bg) 70%);
+}
+
+/* Reticles in corners */
+.reticle {
+    position: absolute;
+    width: 5vmax;
+    height: 5vmax;
+    border: 2px solid var(--hud-cyan-dim);
+}
+.top-left { top: 2vmax; left: 2vmax; border-right: none; border-bottom: none; }
+.top-right { top: 2vmax; right: 2vmax; border-left: none; border-bottom: none; }
+.bottom-left { bottom: 2vmax; left: 2vmax; border-right: none; border-top: none; }
+.bottom-right { bottom: 2vmax; right: 2vmax; border-left: none; border-top: none; }
+
+/* Central Arc Reactor Core */
+.central-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30vmax;
+    height: 30vmax;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hud-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--hud-cyan);
+    box-shadow: 0 0 10px var(--hud-cyan-dim), inset 0 0 10px var(--hud-cyan-dim);
+}
+
+.ring-1 {
+    width: 100%;
+    height: 100%;
+    border: 2px dashed var(--hud-cyan);
+    animation: spin 20s linear infinite;
+}
+
+.ring-2 {
+    width: 80%;
+    height: 80%;
+    border: 3px dotted var(--hud-cyan);
+    animation: spin-reverse 15s linear infinite;
+}
+
+.ring-3 {
+    width: 60%;
+    height: 60%;
+    border: 1px solid var(--hud-cyan-bright);
+    animation: spin 10s linear infinite;
+}
+
+.hud-core-text {
+    position: absolute;
+    font-size: 2vmax;
+    font-weight: bold;
+    letter-spacing: 0.5vmax;
+    text-shadow: 0 0 10px var(--hud-cyan-bright);
+}
+
+/* Side Data Panels */
+.data-panel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20vmax;
+    padding: 1vmax;
+    border: 1px solid var(--hud-cyan-dim);
+    background: rgba(0, 10, 20, 0.6);
+    box-shadow: 0 0 15px var(--hud-cyan-dim);
+    z-index: 10;
+}
+
+.left-panel { left: 4vmax; }
+.right-panel { right: 4vmax; }
+
+.panel-header {
+    font-size: 1.2vmax;
+    font-weight: bold;
+    border-bottom: 1px solid var(--hud-cyan);
+    margin-bottom: 1vmax;
+    padding-bottom: 0.5vmax;
+    letter-spacing: 0.1vmax;
+}
+
+.panel-content {
+    font-size: 0.9vmax;
+    line-height: 1.5;
+    margin-bottom: 1vmax;
+}
+
+.cyan-text { color: var(--hud-cyan-bright); text-shadow: 0 0 5px var(--hud-cyan); }
+
+.hud-graph {
+    width: 100%;
+    height: 8vmax;
+    border: 1px solid var(--hud-cyan-dim);
+}
+
+
+/* Chat Interface */
+#chat-container {
+    position: absolute;
+    bottom: 5vmax;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40vmax;
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 5, 10, 0.7);
+    border: 1px solid var(--hud-cyan);
+    box-shadow: 0 0 20px var(--hud-cyan-dim);
+    border-radius: 5px;
+    z-index: 20;
+}
+
+#chat-history {
+    height: 20vmax;
+    overflow-y: auto;
+    padding: 1vmax;
+    display: flex;
+    flex-direction: column;
+    gap: 1vmax;
+}
+
+#chat-history::-webkit-scrollbar {
+    width: 5px;
+}
+#chat-history::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.5);
+}
+#chat-history::-webkit-scrollbar-thumb {
+    background: var(--hud-cyan-dim);
+}
+
+.message {
+    padding: 0.8vmax;
+    border-radius: 3px;
+    max-width: 85%;
+    font-size: 1vmax;
+    word-wrap: break-word;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: rgba(0, 255, 255, 0.1);
+    border-right: 3px solid var(--hud-cyan-bright);
+    text-align: right;
+}
+
+.message.jarvis {
+    align-self: flex-start;
+    background: rgba(0, 100, 255, 0.1);
+    border-left: 3px solid var(--hud-cyan-bright);
+    text-shadow: 0 0 2px var(--hud-cyan);
+}
+
+#chat-form {
+    display: flex;
+    border-top: 1px solid var(--hud-cyan-dim);
+}
+
+#chat-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    color: var(--hud-cyan-bright);
+    padding: 1vmax;
+    font-family: var(--hud-font);
+    font-size: 1vmax;
+    outline: none;
+}
+#chat-input::placeholder { color: var(--hud-cyan-dim); }
+
+#chat-submit {
+    background: rgba(0, 255, 255, 0.1);
+    border: none;
+    border-left: 1px solid var(--hud-cyan-dim);
+    color: var(--hud-cyan-bright);
+    padding: 0 1.5vmax;
+    cursor: pointer;
+    font-family: var(--hud-font);
+    font-weight: bold;
+    font-size: 1vmax;
+    transition: background 0.3s;
+}
+
+#chat-submit:hover {
+    background: rgba(0, 255, 255, 0.3);
+}
+
+/* Animations */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+}
