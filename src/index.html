@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="hud-container">
+        <!-- HUD Elements -->
+        <div class="hud-circle central-core">
+            <div class="hud-ring ring-1"></div>
+            <div class="hud-ring ring-2"></div>
+            <div class="hud-ring ring-3"></div>
+            <div class="hud-core-text">J.A.R.V.I.S.</div>
+        </div>
+
+        <div class="data-panel left-panel">
+            <div class="panel-header">SYSTEM STATUS</div>
+            <div class="panel-content">
+                <div>POWER: <span class="cyan-text">100%</span></div>
+                <div>NETWORK: <span class="cyan-text">STABLE</span></div>
+                <div>AI CORE: <span class="cyan-text">ONLINE</span></div>
+            </div>
+            <canvas id="left-graph" class="hud-graph"></canvas>
+        </div>
+
+        <div class="data-panel right-panel">
+            <div class="panel-header">ENVIRONMENT</div>
+            <div class="panel-content">
+                <div>TEMP: <span class="cyan-text">72°F</span></div>
+                <div>HUMIDITY: <span class="cyan-text">45%</span></div>
+                <div>THREAT LEVEL: <span class="cyan-text">MINIMAL</span></div>
+            </div>
+            <canvas id="right-graph" class="hud-graph"></canvas>
+        </div>
+
+        <!-- Chat Interface -->
+        <div id="chat-container">
+            <div id="chat-history"></div>
+            <form id="chat-form">
+                <input type="text" id="chat-input" placeholder="Initiate command protocol..." autocomplete="off">
+                <button type="submit" id="chat-submit">EXECUTE</button>
+            </form>
+        </div>
+
+        <!-- HUD Reticles -->
+        <div class="reticle top-left"></div>
+        <div class="reticle top-right"></div>
+        <div class="reticle bottom-left"></div>
+        <div class="reticle bottom-right"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
