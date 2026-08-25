@@ -1,0 +1,169 @@
+:root {
+    --jarvis-blue: #00d2ff;
+    --jarvis-cyan: #3a7bd5;
+    --bg-color: #050505;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--jarvis-blue);
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hud-container {
+    width: 95vmax;
+    height: 95vmax;
+    max-width: 95vw;
+    max-height: 95vh;
+    border: 0.2vmax solid var(--jarvis-blue);
+    border-radius: 2vmax;
+    box-shadow: 0 0 2vmax var(--jarvis-blue), inset 0 0 2vmax var(--jarvis-cyan);
+    display: flex;
+    flex-direction: column;
+    padding: 2vmax;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.hud-container::before, .hud-container::after {
+    content: '';
+    position: absolute;
+    width: 5vmax;
+    height: 5vmax;
+    border: 0.3vmax solid var(--jarvis-blue);
+    opacity: 0.5;
+}
+
+.hud-container::before {
+    top: -0.5vmax;
+    left: -0.5vmax;
+    border-right: none;
+    border-bottom: none;
+}
+
+.hud-container::after {
+    bottom: -0.5vmax;
+    right: -0.5vmax;
+    border-left: none;
+    border-top: none;
+}
+
+.hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 0.1vmax solid var(--jarvis-cyan);
+    padding-bottom: 1vmax;
+    margin-bottom: 1vmax;
+}
+
+.hud-header h1 {
+    margin: 0;
+    font-size: 3vmax;
+    text-shadow: 0 0 1vmax var(--jarvis-blue);
+    letter-spacing: 0.5vmax;
+}
+
+.status-indicator {
+    font-size: 1.5vmax;
+    color: #0f0;
+    text-shadow: 0 0 1vmax #0f0;
+}
+
+.chat-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.chat-history {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 1vmax;
+    margin-bottom: 1vmax;
+    display: flex;
+    flex-direction: column;
+    gap: 1vmax;
+}
+
+/* Scrollbar styling for HUD look */
+.chat-history::-webkit-scrollbar {
+    width: 0.5vmax;
+}
+.chat-history::-webkit-scrollbar-track {
+    background: rgba(0, 210, 255, 0.1);
+}
+.chat-history::-webkit-scrollbar-thumb {
+    background: var(--jarvis-cyan);
+    border-radius: 0.25vmax;
+}
+
+.message {
+    padding: 1vmax;
+    border-radius: 0.5vmax;
+    max-width: 80%;
+    word-wrap: break-word;
+    font-size: 1.2vmax;
+    line-height: 1.5;
+    background: rgba(0, 210, 255, 0.05);
+    border: 0.1vmax solid rgba(0, 210, 255, 0.2);
+}
+
+.user-message {
+    align-self: flex-end;
+    border-color: var(--jarvis-blue);
+    text-align: right;
+}
+
+.ai-message {
+    align-self: flex-start;
+    border-color: var(--jarvis-cyan);
+}
+
+.input-area {
+    display: flex;
+    gap: 1vmax;
+}
+
+#user-input {
+    flex-grow: 1;
+    background: transparent;
+    border: 0.1vmax solid var(--jarvis-cyan);
+    color: var(--jarvis-blue);
+    padding: 1vmax;
+    font-family: inherit;
+    font-size: 1.5vmax;
+    outline: none;
+    box-shadow: inset 0 0 0.5vmax rgba(0, 210, 255, 0.2);
+}
+
+#user-input:focus {
+    box-shadow: inset 0 0 1vmax rgba(0, 210, 255, 0.5), 0 0 1vmax rgba(0, 210, 255, 0.3);
+}
+
+#send-button {
+    background: rgba(0, 210, 255, 0.1);
+    border: 0.1vmax solid var(--jarvis-blue);
+    color: var(--jarvis-blue);
+    padding: 1vmax 2vmax;
+    font-family: inherit;
+    font-size: 1.5vmax;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
+
+#send-button:hover {
+    background: var(--jarvis-cyan);
+    color: var(--bg-color);
+    box-shadow: 0 0 1vmax var(--jarvis-blue);
+}
